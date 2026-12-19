@@ -1,13 +1,24 @@
-name: Android CI
+name: Node.js CI
 
 on:
   push:
     branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4 set the node version to 22
-          
+      - name: Check out repository
+        uses: actions/checkout@v4
 
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
