@@ -1,0 +1,19 @@
+{
+  "name": "taj",
+  "version": "1.0.0",
+  "description": "Taj — a command-driven AI assistant that chats, writes files, scaffolds projects, and runs scripts on your machine.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "bin": {
+    "taj": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "cli": "node src/cli.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.0",
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5"
+  }
+}

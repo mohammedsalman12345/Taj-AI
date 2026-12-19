@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Taj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --marble: #F7F4EE;
+    --panel: #FFFFFF;
+    --ink: #211F1B;
+    --ink-soft: #6B655C;
+    --gold: #A6803D;
+    --gold-bright: #C9A159;
+    --teal: #1F3B3C;
+    --hairline: #E4DDCF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--marble);
+    background-image:
+      radial-gradient(circle at 50% -10%, rgba(166,128,61,0.10), transparent 55%);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px 64px;
+  }
+  .shell { width: 100%; max-width: 720px; }
+
+  /* Signature: an arch, the defining silhouette of Taj's namesake architecture */
+  .arch-frame {
+    position: relative;
+    border: 1px solid var(--hairline);
+    border-top: none;
+    border-radius: 220px 220px 8px 8px / 140px 140px 8px 8px;
+    background: var(--panel);
+    padding: 56px 36px 24px;
+    box-shadow: 0 30px 60px -30px rgba(33,31,27,0.25);
+  }
+  .arch-cap {
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 140px;
+    border: 1px solid var(--hairline);
+    border-bottom: none;
+    border-radius: 220px 220px 0 0 / 140px 140px 0 0;
+    background: linear-gradient(180deg, #FFFDF9, var(--panel) 85%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 18px;
+  }
+  .arch-cap .finial {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold-bright);
+    box-shadow: 0 0 0 6px rgba(201,161,89,0.15);
+  }
+
+  header.title { text-align: center; margin-bottom: 28px; }
+  header.title h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 44px;
+    letter-spacing: 0.02em;
+    margin: 0;
+    color: var(--ink);
+  }
+  header.title p {
+    margin: 6px 0 0;
+    color: var(--ink-soft);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .log {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 320px;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding: 4px 2px 12px;
+  }
+
+  .msg { max-width: 88%; line-height: 1.55; font-size: 15px; }
+  .msg.user { align-self: flex-end; text-align: right; }
+  .msg.user .bubble {
+    background: var(--teal);
+    color: #F4F1E8;
+    padding: 10px 16px;
+    border-radius: 14px 14px 3px 14px;
+    display: inline-block;
+  }
+  .msg.taj .bubble {
+    background: #FBF9F4;
+    border: 1px solid var(--hairline);
+    padding: 10px 16px;
+    border-radius: 14px 14px 14px 3px;
+    display: inline-block;
+    white-space: pre-wrap;
+  }
+  .msg.taj .label, .msg.user .label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .inscription {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--gold-bright);
+    padding: 6px 10px;
+    background: #FBF9F4;
+    border-radius: 0 6px 6px 0;
+  }
+  .inscription .name { color: var(--gold); font-weight: 500; }
+
+  form {
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid var(--hairline);
+    padding-top: 18px;
+    margin-top: 8px;
+  }
+  input[type=text] {
+    flex: 1;
+    border: 1px solid var(--hairline);
+    background: var(--marble);
+    padding: 12px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    outline: none;
+  }
+  input[type=text]:focus { border-color: var(--gold-bright); }
+  button {
+    border: none;
+    background: var(--gold);
+    color: #FFF9EF;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  button:hover { background: var(--gold-bright); }
+  button:disabled { opacity: 0.5; cursor: default; }
+
+  .status { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 10px; height: 16px; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--hairline); border-radius: 3px; }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="arch-frame">
+      <div class="arch-cap"><div class="finial"></div></div>
+      <header class="title">
+        <h1>Taj</h1>
+        <p>your hands-on assistant</p>
+      </header>
+      <div class="log" id="log"></div>
+      <form id="form">
+        <input type="text" id="input" placeholder="Tell Taj what to build…" autocomplete="off" />
+        <button type="submit" id="send">Send</button>
+      </form>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+<script>
+  const log = document.getElementById('log');
+  const form = document.getElementById('form');
+  const input = document.getElementById('input');
+  const sendBtn = document.getElementById('send');
+  const statusEl = document.getElementById('status');
+  const sessionId = 'web-' + Math.random().toString(36).slice(2);
+
+  function addMessage(role, text) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + role;
+    div.innerHTML = '<span class="label">' + (role === 'user' ? 'You' : 'Taj') + '</span>' +
+      '<span class="bubble"></span>';
+    div.querySelector('.bubble').textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return div;
+  }
+
+  function addInscription(text) {
+    const div = document.createElement('div');
+    div.className = 'inscription';
+    div.innerHTML = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    addMessage('user', message);
+    input.value = '';
+    sendBtn.disabled = true;
+    statusEl.textContent = 'Taj is working…';
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, sessionId }),
+      });
+      const data = await res.json();
+      if (data.error) {
+        addMessage('taj', 'Error: ' + data.error);
+      } else {
+        (data.events || []).forEach((ev) => {
+          if (ev.type === 'tool_call') {
+            addInscription('<span class="name">' + ev.name + '</span> → ' + JSON.stringify(ev.input).slice(0, 160));
+          }
+        });
+        addMessage('taj', data.reply || '(no response)');
+      }
+    } catch (err) {
+      addMessage('taj', 'Connection error: ' + err.message);
+    } finally {
+      sendBtn.disabled = false;
+      statusEl.textContent = '';
+    }
+  });
+
+  addInscription('Taj is ready. Workspace-sandboxed file &amp; command tools are live.');
+</script>
+</body>
+</html>
