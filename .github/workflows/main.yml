@@ -3,4 +3,4 @@ name: Android CI
 on:
  push:
   branches: 
-  -main
+        - main
